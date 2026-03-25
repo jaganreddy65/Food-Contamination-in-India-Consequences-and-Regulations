@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Contamination in India – Consequences & Regulations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0f172a; /* deep navy */
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      width: min(1120px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.88)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #f97316;
+    }
+
+    /* Simple inline SVG logo */
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #facc15, #f97316 45%, #b91c1c 85%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 1px rgba(248, 250, 252, 0.06),
+                  0 10px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .brand-logo::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.95);
+      box-shadow: inset 0 0 0 2px rgba(248, 250, 252, 0.9);
+      background: radial-gradient(circle at 20% 10%, #fef9c3, #f97316);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      position: relative;
+      padding-block: 0.25rem;
+      color: #cbd5f5;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #f97316, #facc15);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: #fefce8;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-pill {
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.08), transparent 55%);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.6);
+      background: radial-gradient(circle at top left, #1e293b, #020617 55%);
+    }
+
+    /* animated gradient overlay */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(248, 250, 252, 0.16), transparent 55%),
+        radial-gradient(circle at 90% 10%, rgba(34, 197, 94, 0.1), transparent 60%),
+        radial-gradient(circle at 50% 120%, rgba(239, 68, 68, 0.12), transparent 60%);
+      opacity: 0.9;
+      mix-blend-mode: screen;
+      animation: heroGlow 16s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes heroGlow {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(-3%, 4%, 0) scale(1.05);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(3%, -3%, 0) scale(1.03);
+        opacity: 0.9;
+      }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+      padding-block: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fbbf24;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde68a, #f97316);
+      box-shadow: 0 0 0 4px rgba(248, 250, 252, 0.08);
+    }
+
+    .hero-title {
+      margin-top: 1.2rem;
+      font-size: clamp(2.4rem, 3.3vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #f9fafb;
+    }
+    .hero-title span {
+      background: linear-gradient(to right, #f97316, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-size: 0.98rem;
+      max-width: 32rem;
+      color: #cbd5f5;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.3rem;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+      background-color: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #22c55e, #4ade80);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #facc15, #f97316);
+      color: #111827;
+      box-shadow: 0 12px 35px rgba(248, 250, 252, 0.25);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(248, 250, 252, 0.3);
+    }
+
+    .btn-ghost {
+      background-color: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.55);
+      color: #e5e7eb;
+    }
+    .btn-ghost:hover {
+      background-color: rgba(15, 23, 42, 0.9);
+      border-color: #f97316;
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      margin-top: 1.1rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+    }
+
+    .plate {
+      position: relative;
+      width: min(360px, 100%);
+      aspect-ratio: 4 / 3;
+      border-radius: 1.5rem;
+      background:
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.96)),
+        url("https://picsum.photos/seed/india-food-plate/800/600")
+          center/cover no-repeat;
+      box-shadow:
+        0 18px 60px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(148, 163, 184, 0.4);
+      overflow: hidden;
+      transform-origin: center bottom;
+      animation: plateFloat 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes plateFloat {
+      0% {
+        transform: translateY(0) rotate(-1.4deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-12px) rotate(1.4deg);
+      }
+    }
+
+    .plate-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0, rgba(248, 250, 252, 0.06), transparent 50%),
+        radial-gradient(circle at 90% 100%, rgba(248, 113, 113, 0.35), transparent 55%);
+      mix-blend-mode: screen;
+    }
+
+    .plate-label {
+      position: absolute;
+      left: 1.1rem;
+      bottom: 1rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.86);
+      color: #f97316;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .indicator-pill {
+      position: absolute;
+      right: 1.2rem;
+      top: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.8rem;
+      background-color: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .indicator-pill span:first-child {
+      color: #9ca3af;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .indicator-bar {
+      position: relative;
+      width: 120px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .indicator-bar-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #22c55e, #facc15, #f97316, #ef4444);
+      transform-origin: left center;
+      animation: loadRisk 4s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
+    }
+
+    @keyframes loadRisk {
+      0% {
+        transform: scaleX(0.6);
+      }
+      50% {
+        transform: scaleX(0.85);
+      }
+      100% {
+        transform: scaleX(1);
+      }
+    }
+
+    .indicator-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fee2e2, #ef4444);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22);
+    }
+
+    .floating-tag {
+      position: absolute;
+      left: 0.6rem;
+      top: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.8);
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #bbf7d0;
+      animation: floatTag 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatTag {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(3px, -8px, 0);
+      }
+    }
+
+    /* ===== STAT STRIP ===== */
+    .stat-strip {
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+      background: radial-gradient(circle at 50% 0, rgba(30, 64, 175, 0.4), transparent 55%);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding-block: 1.4rem;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      font-size: 0.9rem;
+    }
+
+    .stat-label {
+      color: #9ca3af;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fefce8;
+    }
+
+    .stat-note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding-block: clamp(2.8rem, 5vw, 3.8rem);
+      border-bottom: 1px solid rgba(30, 64, 175, 0.6);
+      background: radial-gradient(circle at 50% 120%, rgba(15, 23, 42, 0.9), #020617);
+    }
+
+    .section-header {
+      margin-bottom: 2.2rem;
+      max-width: 44rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #a5b4fc;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: #f9fafb;
+    }
+
+    .section-lead {
+      font-size: 0.95rem;
+      color: #cbd5f5;
+    }
+
+    /* Two-column content */
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 2.4rem;
+      align-items: flex-start;
+    }
+
+    .info-card {
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.5rem;
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.12), transparent 50%),
+                  rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .info-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 0 0, rgba(249, 115, 22, 0.16), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(52, 211, 153, 0.16), transparent 55%);
+      opacity: 0;
+      mix-blend-mode: screen;
+      transition: opacity 0.25s ease;
+      z-index: -1;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.85);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 1);
+      background-color: rgba(15, 23, 42, 0.98);
+    }
+    .info-card:hover::before {
+      opacity: 1;
+    }
+
+    .info-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: #fefce8;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .pill {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    ul.bullets {
+      margin-top: 0.6rem;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: #cbd5f5;
+    }
+    ul.bullets li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Consequences cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .consequence-card {
+      border-radius: 1.1rem;
+      padding: 1rem 1.1rem;
+      background: radial-gradient(circle at 0 0, rgba(248, 113, 113, 0.16), transparent 55%),
+                  rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 1);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .consequence-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 120% 0, rgba(248, 250, 252, 0.16), transparent 60%);
+      opacity: 0;
+      mix-blend-mode: screen;
+      transition: opacity 0.25s ease;
+    }
+
+    .consequence-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 65px rgba(15, 23, 42, 1);
+      background-color: rgba(15, 23, 42, 0.98);
+      border-color: rgba(239, 68, 68, 0.9);
+    }
+    .consequence-card:hover::after {
+      opacity: 1;
+    }
+
+    .consequence-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #fecaca;
+      margin-bottom: 0.3rem;
+    }
+    .consequence-title {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: #fee2e2;
+    }
+    .consequence-text {
+      font-size: 0.86rem;
+      color: #fecaca;
+    }
+
+    /* Regulations */
+    .reg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+
+    .reg-chip {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background-color: rgba(15, 23, 42, 0.9);
+    }
+
+    .reg-columns {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+    }
+
+    .reg-columns ul.bullets {
+      margin-top: 0.4rem;
+    }
+
+    /* Actions section */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: #cbd5f5;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #bbf7d0, #22c55e);
+      display: grid;
+      place-items: center;
+      color: #052e16;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+
+    .mini-card {
+      border-radius: 1.1rem;
+      padding: 1.2rem 1.3rem;
+      background:
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.95), rgba(24, 24, 27, 0.98)),
+        url("https://picsum.photos/seed/lab-india-food/900/700") center/cover no-repeat;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.18), transparent 55%);
+      mix-blend-mode: screen;
+    }
+
+    .mini-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 0.3rem;
+    }
+    .mini-text {
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    /* Footer */
+    footer {
+      padding-block: 1.5rem 2.3rem;
+      background: radial-gradient(circle at 50% 100%, #020617, #020617);
+      color: #9ca3af;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    /* ===== SCROLL REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(6px);
+      transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.3rem;
+        padding-block: 2.6rem;
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .indicator-pill {
+        right: 1rem;
+      }
+      .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1.3rem;
+      }
+      .grid-two,
+      .reg-columns,
+      .actions-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.8rem;
+      }
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .stat-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .info-card,
+      .consequence-card {
+        padding-inline: 1rem;
+      }
+      .hero-actions {
+        gap: 0.6rem;
+      }
+      .btn-primary,
+      .btn-ghost {
+        flex: 1 1 120px;
+        justify-content: center;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        SAFE PLATE INDIA
+      </div>
+      <nav class="nav-links">
+        <a href="#what" class="nav-link active">What & Why</a>
+        <a href="#consequences" class="nav-link">Consequences</a>
+        <a href="#regulations" class="nav-link">Regulations</a>
+        <a href="#actions" class="nav-link nav-pill">Take Action</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Food Safety in India
+        </div>
+        <h1 class="hero-title">
+          Food contamination is silent, but its <span>impact is not.</span>
+        </h1>
+        <p class="hero-subtitle">
+          From street food to packaged snacks, invisible contaminants can lead to acute poisoning,
+          chronic disease, and loss of life. This page explores the causes, consequences, and
+          regulations that protect our plates.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">
+            <span class="badge-dot"></span>
+            Microbial, chemical & physical hazards
+          </span>
+          <span class="badge">
+            <span class="badge-dot"></span>
+            FSSAI standards & enforcement
+          </span>
+          <span class="badge">
+            <span class="badge-dot"></span>
+            Everyday choices to stay safe
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a href="#consequences" class="btn-primary">
+            See health consequences
+          </a>
+          <a href="#regulations" class="btn-ghost">
+            Learn Indian regulations
+          </a>
+        </div>
+        <p class="hero-note">
+          Scroll to explore – ideal for projects on food technology, public health, or Indian regulations.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="plate">
+          <div class="plate-overlay"></div>
+          <div class="floating-tag">
+            <span>Lab-tested</span>
+            <span style="font-size:0.65rem; color:#e5e7eb;">vs street realities</span>
+          </div>
+          <div class="plate-label">
+            Contamination hotspot
+          </div>
+          <div class="indicator-pill">
+            <span>Risk barometer</span>
+            <div style="display:flex; align-items:center; gap:0.55rem;">
+              <div class="indicator-bar">
+                <div class="indicator-bar-fill"></div>
+              </div>
+              <div class="indicator-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STAT STRIP ===== -->
+  <div class="stat-strip">
+    <div class="container stat-grid">
+      <div class="stat">
+        <div class="stat-label">Estimated foodborne illnesses / year (India)</div>
+        <div class="stat-value">≈ 100 million</div>
+        <div class="stat-note">Large numbers of cases go unreported, especially in rural areas.[web:2]</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Annual deaths linked to unsafe food</div>
+        <div class="stat-value">≈ 1.2 lakh</div>
+        <div class="stat-note">Contaminated and adulterated food can be fatal, particularly for children & elderly.[web:2][web:6]</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Core regulator</div>
+        <div class="stat-value">FSSAI, Govt. of India</div>
+        <div class="stat-note">Created under the Food Safety and Standards Act, 2006 to unify and enforce food laws.[web:1][web:5]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: WHAT & WHY ===== -->
+  <section id="what">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Understanding the problem</div>
+        <h2 class="section-title">What is food contamination?</h2>
+        <p class="section-lead">
+          Food contamination occurs when harmful microorganisms, chemicals, or physical particles enter food
+          at any point from farm to plate. In India, this often combines traditional practices, rapid urbanisation,
+          and gaps in hygiene or regulation enforcement.
+        </p>
+      </div>
+
+      <div class="grid-two">
+        <article class="info-card reveal">
+          <h3>Major sources in the Indian context</h3>
+          <p>
+            Contamination can happen on fields, in processing units, during transport, in street kitchens,
+            or even at home. Some high‑risk scenarios in India include:
+          </p>
+          <ul class="bullets">
+            <li>Use of untreated or contaminated water to wash vegetables, meat, and utensils.</li>
+            <li>Improper refrigeration in hot climates, allowing rapid microbial growth.</li>
+            <li>Adulteration of staples (milk, oils, spices) with cheaper or toxic substances.</li>
+            <li>Cross‑contamination in crowded markets and street‑food hubs.</li>
+          </ul>
+
+          <div class="pill-list">
+            <span class="pill">Biological: bacteria, viruses, parasites</span>
+            <span class="pill">Chemical: pesticides, heavy metals, additives</span>
+            <span class="pill">Physical: glass, stones, metal fragments</span>
+          </div>
+        </article>
+
+        <article class="info-card reveal" style="border-color:rgba(56,189,248,0.6);">
+          <h3>Why it matters for public health</h3>
+          <p>
+            Contaminated or adulterated food can trigger anything from short‑term food poisoning to
+            long‑term damage of vital organs. Studies link chronic exposure to contaminated food with
+            non‑communicable diseases such as cardiovascular problems, diabetes, and cancers.[web:6]
+          </p>
+          <ul class="bullets">
+            <li>Acute effects: vomiting, diarrhoea, dehydration, fever, and hospitalisation.</li>
+            <li>Chronic effects: organ damage, neurological problems, developmental issues in children.[web:6]</li>
+            <li>Economic impact: lost work days, high medical costs, reduced productivity.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: CONSEQUENCES ===== -->
+  <section id="consequences">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Health & societal impact</div>
+        <h2 class="section-title">Consequences of food contamination</h2>
+        <p class="section-lead">
+          The impact is not limited to a one‑time stomach upset. Repeated exposure to unsafe food can
+          deeply affect individuals, families, and the economy.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="consequence-card reveal">
+          <div class="consequence-tag">Short‑term</div>
+          <h3 class="consequence-title">Acute foodborne illness</h3>
+          <p class="consequence-text">
+            Symptoms like nausea, vomiting, abdominal pain, and diarrhoea may appear within hours. Severe
+            cases can lead to dehydration, hospitalisation, or death, especially among children and elderly people.[web:6]
+          </p>
+        </article>
+
+        <article class="consequence-card reveal">
+          <div class="consequence-tag">Long‑term</div>
+          <h3 class="consequence-title">Chronic disease burden</h3>
+          <p class="consequence-text">
+            Continuous intake of chemical contaminants (pesticides, heavy metals) can damage the liver,
+            kidneys, nervous system, and endocrine system, increasing the risk of cancers and other
+            lifestyle‑related diseases.[web:6]
+          </p>
+        </article>
+
+        <article class="consequence-card reveal">
+          <div class="consequence-tag">Societal & economic</div>
+          <h3 class="consequence-title">Trust, trade & inequality</h3>
+          <p class="consequence-text">
+            Unsafe food erodes consumer trust, damages the reputation of Indian products, and creates
+            additional burdens for vulnerable, low‑income communities who have fewer safe alternatives.[web:6]
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: REGULATIONS ===== -->
+  <section id="regulations">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Laws & standards</div>
+        <h2 class="section-title">Regulations governing food safety in India</h2>
+        <p class="section-lead">
+          India’s primary legal framework for food safety is the Food Safety and Standards Act, 2006.
+          It created the Food Safety and Standards Authority of India (FSSAI) to unify multiple food laws
+          and protect consumers from unsafe or mislabelled food.[web:1][web:5]
+        </p>
+      </div>
+
+      <div class="reg-meta reveal">
+        <span class="reg-chip">Food Safety and Standards Act, 2006</span>
+        <span class="reg-chip">Food Safety and Standards Authority of India (FSSAI)</span>
+        <span class="reg-chip">Packaging & Labelling Regulations</span>
+        <span class="reg-chip">Licensing & Registration of Food Businesses</span>
+      </div>
+
+      <div class="reg-columns">
+        <article class="info-card reveal">
+          <h3>Role of FSSAI</h3>
+          <p>
+            FSSAI is the central authority responsible for setting science‑based standards for food,
+            regulating manufacture, storage, distribution, sale and import, and ensuring that food
+            is safe and correctly labelled.[web:1][web:5]
+          </p>
+          <ul class="bullets">
+            <li>Fixes limits for contaminants, toxins, additives, and residues in food.</li>
+            <li>Issues licences / registration for food businesses across the country.[web:1]</li>
+            <li>Oversees inspections, sampling, food recalls, and penalties for violations.[web:1]</li>
+            <li>Publishes regulations on labelling, hygiene, packaging, nutraceuticals, etc.[web:3][web:7][web:15]</li>
+          </ul>
+        </article>
+
+        <article class="info-card reveal" style="border-color:rgba(59,130,246,0.7);">
+          <h3>Key regulatory themes</h3>
+          <ul class="bullets">
+            <li><strong>Unified law:</strong> The FSS Act, 2006 consolidates earlier food‑related laws into a single modern framework.[web:1][web:9]</li>
+            <li><strong>Mandatory licensing:</strong> Most food businesses must be licensed or registered with FSSAI to operate legally.[web:1]</li>
+            <li><strong>Labelling transparency:</strong> Packaged foods must display ingredients, nutrition, veg / non‑veg logo, allergens, FSSAI licence number and expiry date.[web:3][web:11][web:15]</li>
+            <li><strong>Enforcement & penalties:</strong> Unsafe or adulterated food can lead to heavy fines, product seizure, and imprisonment.[web:1][web:9]</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: ACTIONS ===== -->
+  <section id="actions">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">From law to daily life</div>
+        <h2 class="section-title">What you can do as a consumer or student</h2>
+        <p class="section-lead">
+          Regulations are powerful only when combined with awareness. Simple steps at home, in college
+          canteens, and during fieldwork drastically cut contamination risks.
+        </p>
+      </div>
+
+      <div class="actions-grid">
+        <div class="reveal">
+          <div class="checklist">
+            <div class="check-item">
+              <div class="check-icon">✓</div>
+              <div>
+                Prefer freshly cooked, steaming hot food over items kept at room temperature for hours.
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-icon">✓</div>
+              <div>
+                Always check FSSAI logo, licence number, manufacturing / expiry date and ingredient list
+                on packaged foods.
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-icon">✓</div>
+              <div>
+                Avoid visibly unhygienic stalls – look at hand‑washing, water source, utensil cleanliness,
+                and how raw and cooked items are handled.
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-icon">✓</div>
+              <div>
+                Store perishable items (milk, meat, leftovers) in the refrigerator and reheat thoroughly
+                before eating.
+              </div>
+            </div>
+            <div class="check-item">
+              <div class="check-icon">✓</div>
+              <div>
+                Report suspected food poisoning incidents to local health / food safety officials and
+                keep packaging samples where possible.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mini-card reveal">
+          <div class="mini-card-content">
+            <div class="mini-title">Project idea</div>
+            <p class="mini-text">
+              Use this page as a starting point, then add your own case studies:
+              <br><br>
+              – Collect local food samples and test for basic adulterants.<br>
+              – Interview street vendors about their awareness of FSSAI rules.<br>
+              – Map common contamination risks in your city on an interactive map.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <p>
+        Designed as an educational one‑page website on food contamination in India – suitable for school
+        and college assignments.
+      </p>
+      <p>
+        Data & regulatory references: FSSAI and related public sources (see project report for full citations).
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT FOR NAV & SCROLL REVEAL ===== -->
+  <script>
+    // Smoothly update active nav link on scroll
+    const navLinks = document.querySelectorAll(".nav-link[href^='#']");
+    const sections = Array.from(navLinks).map(link =>
+      document.querySelector(link.getAttribute("href"))
+    );
+
+    function setActiveLink() {
+      let currentId = "";
+      const scrollPos = window.scrollY + 120;
+
+      sections.forEach(section => {
+        if (!section) return;
+        const offsetTop = section.offsetTop;
+        const offsetHeight = section.offsetHeight;
+        if (scrollPos >= offsetTop && scrollPos < offsetTop + offsetHeight) {
+          currentId = section.id;
+        }
+      });
+
+      navLinks.forEach(link => {
+        if (link.getAttribute("href") === "#" + currentId) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", setActiveLink);
+    window.addEventListener("load", setActiveLink);
+
+    // Scroll reveal using IntersectionObserver
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.18
+      }
+    );
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
